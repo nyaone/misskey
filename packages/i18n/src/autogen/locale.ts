@@ -13170,6 +13170,14 @@ export interface Locale extends ILocale {
              */
             "pixelate": string;
             /**
+             * ビネット
+             */
+            "vignette": string;
+            /**
+             * ブルーム
+             */
+            "bloom": string;
+            /**
              * 色調補正
              */
             "colorAdjust": string;
@@ -13251,6 +13259,10 @@ export interface Locale extends ILocale {
              * 不透明度
              */
             "opacity": string;
+            /**
+             * 加算合成
+             */
+            "additiveBlend": string;
             /**
              * 正規化
              */
