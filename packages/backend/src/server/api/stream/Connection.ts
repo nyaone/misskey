@@ -12,7 +12,7 @@ import { isJsonObject } from '@/misc/json-value.js';
 import type { JsonObject, JsonValue } from '@/misc/json-value.js';
 import { ChannelMutingService } from '@/core/ChannelMutingService.js';
 import { ChannelFollowingService } from '@/core/ChannelFollowingService.js';
-import type { GlobalEvents, StreamEventEmitter } from '@/core/GlobalEventService.js';
+import type { GlobalEvents, StreamEventEmitter } from '@/core/GlobalEventPublishService.js';
 import { MiFollowing, MiUserProfile } from '@/models/_.js';
 import type { MiMeta } from '@/models/_.js';
 import { CacheService } from '@/core/CacheService.js';
@@ -146,10 +146,6 @@ export default class Connection {
 	public async init() {
 		if (this.user != null) {
 			await this.fetch();
-
-			if (!this.fetchIntervalId) {
-				this.fetchIntervalId = setInterval(this.fetch, 1000 * 10);
-			}
 		}
 	}
 
@@ -163,6 +159,11 @@ export default class Connection {
 		this.subscriber.on('broadcast', data => {
 			this.onBroadcastMessage(data);
 		});
+
+		// 接続が成立しないと dispose が呼ばれないため、定期取得は listen で開始する
+		if (this.user != null && !this.fetchIntervalId) {
+			this.fetchIntervalId = setInterval(this.fetch, 1000 * 10);
+		}
 	}
 
 	/**
